@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daddy Chef CR | Business Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Panel Izquierdo -->
+        <aside class="side-panel left-panel">
+            <h3 class="panel-title">Casos de Uso</h3>
+            <div class="use-cases">
+                <button class="use-case-item" onclick="showUseCase('restaurant')">🍽️ Mide los gastos de tu restaurante</button>
+                <button class="use-case-item" onclick="showUseCase('salon')">💇‍♀️ Rentabilidad de tu salón de belleza</button>
+                <button class="use-case-item" onclick="showUseCase('dental')">🦷 Punto de equilibrio de tu clínica dental</button>
+                <button class="use-case-item" onclick="showUseCase('mechanic')">🔧 Controla las finanzas de tu taller mecánico</button>
+                <button class="use-case-item" onclick="showUseCase('market')">🏪 Maximiza el ROI de tu mini market</button>
+            </div>
+            
+            <div id="ai-chat-widget" class="ai-chat-container">
+                <div class="chat-header">
+                    <span>🤖 Asistente IA</span>
+                    <div id="mic-status" class="status-dot"></div>
+                </div>
+                <div class="chat-body" id="chat-body">
+                    <div class="chat-message ai">¡Hola! Dime qué industria tienes y te ayudo con tus finanzas.</div>
+                </div>
+                <div class="chat-input-area">
+                    <button id="mic-btn" onclick="toggleVoiceRecording()" title="Hablar por micrófono">🎤</button>
+                    <input type="text" id="chat-input" placeholder="Pregunta algo..." onkeypress="handleChatKey(event)">
+                    <button id="send-btn" onclick="sendChatMessage()">➤</button>
+                </div>
+            </div>
+
+            <div class="ad-space">
+                <span class="ad-badge">TU MARCA AQUÍ</span>
+                <p>¿Quieres esta app con tu logo e identidad visual?</p>
+                <button class="ad-btn" onclick="alert('Contáctanos a info@daddychef.com')">Anúnciate / Personalizar</button>
+            </div>
+        </aside>
+
+        <div class="glass-container">
+            <header>
+                <h1>Daddy Chef CR</h1>
+                <p class="subtitle">Business Intelligence Suite</p>
+            </header>
+
+            <nav class="tool-selector">
+                <button class="tab-btn active" onclick="switchTab('roi')">ROI</button>
+                <button class="tab-btn" onclick="switchTab('profit')">Margen</button>
+                <button class="tab-btn" onclick="switchTab('break-even')">Equilibrio</button>
+            </nav>
+
+
+
+            <main id="calculator-body">
+                <div id="use-case-display" class="calc-section hidden">
+                    <h3 id="uc-title">Título del caso</h3>
+                    <div id="uc-content" class="use-case-content">
+                        <!-- Contenido dinámico entrará aquí -->
+                    </div>
+                </div>
+
+                <div id="roi-section" class="calc-section">
+                    <h3>Retorno de Inversión</h3>
+                    <div class="input-group">
+                        <label>Inversión Inicial ($)</label>
+                        <input type="number" id="roi-inv" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label>Ganancia Obtenida ($)</label>
+                        <input type="number" id="roi-gain" placeholder="0.00">
+                    </div>
+                    <button onclick="calcROI()">Calcular ROI</button>
+                </div>
+
+                <div id="profit-section" class="calc-section hidden">
+                    <h3>Análisis de Costo de Plato</h3>
+                    <div class="input-group">
+                        <label>Costo de Insumos ($)</label>
+                        <input type="number" id="cost-plate" placeholder="Ej: Carne, pan, salsas">
+                    </div>
+                    <div class="input-group">
+                        <label>Precio de Venta ($)</label>
+                        <input type="number" id="price-plate" placeholder="Precio al público">
+                    </div>
+                    <button onclick="calcProfit()">Analizar Margen</button>
+                </div>
+
+                <div id="break-even-section" class="calc-section hidden">
+                    <h3>Punto de Equilibrio</h3>
+                    <div class="input-group">
+                        <label>Costos Fijos Mensuales ($)</label>
+                        <input type="number" id="fixed-costs" placeholder="Alquiler, salarios, luz">
+                    </div>
+                    <div class="input-group">
+                        <label>Margen de Contribución Unitario ($)</label>
+                        <input type="number" id="unit-margin" placeholder="Ganancia por cada venta">
+                    </div>
+                    <button onclick="calcBreakEven()">Calcular Unidades</button>
+                </div>
+            </main>
+
+            <div id="result-display" class="result-box hidden">
+                <span id="res-label">RESULTADO</span>
+                <div id="res-value">0%</div>
+                <p id="res-desc"></p>
+                <div id="ai-loading" class="hidden">🧠 Analizando datos con IA...</div>
+                <div id="ai-recommendations" class="hidden"></div>
+                <div class="chart-container">
+                    <canvas id="dynamic-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="sponsors-wrapper-inline">
+                <div class="sponsor-slot sponsor-small">
+                    <span class="sponsor-label">Espacio Patrocinador 1</span>
+                </div>
+                <div class="sponsor-slot sponsor-small" onclick="window.open('https://www.facebook.com/groups/869106962029754/user/61587011067479/', '_blank')" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('boxing_gym_banner.png') center/cover; border-color: #e74c3c; flex-direction: column; gap: 5px; padding: 10px;">
+                    <img src="boxing_gym_logo.png" alt="Confort Boxing Logo" style="height: 40px; width: auto; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));">
+                    <span class="sponsor-label" style="color: white; font-weight: bold; text-shadow: 0px 2px 4px rgba(0,0,0,0.8); font-size: 0.85rem; text-transform: none;">Confort Boxing Gym</span>
+                </div>
+                <div class="sponsor-slot sponsor-small">
+                    <span class="sponsor-label">Espacio Patrocinador 3</span>
+                </div>
+                <div class="sponsor-slot sponsor-small" onclick="window.open('https://www.facebook.com/DaddychefCRH', '_blank')" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('daddy_chef_banner.png') center/cover; border-color: var(--primary);">
+                    <span class="sponsor-label" style="color: white; font-weight: bold; text-shadow: 0px 2px 4px rgba(0,0,0,0.8); font-size: 0.95rem;">👨‍🍳 Daddy Chef CR</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho -->
+        <aside class="side-panel right-panel">
+            <h3 class="panel-title">Más Industrias</h3>
+            <div class="use-cases">
+                <div class="use-case-item">💪 Proyecta las ganancias de tu gimnasio</div>
+                <div class="use-case-item">🐶 Mide los costos de tu veterinaria</div>
+                <div class="use-case-item">💻 Analiza la utilidad de tu agencia de marketing</div>
+                <div class="use-case-item">📸 Costea tus servicios de fotografía profesional</div>
+                <div class="use-case-item">☕ Rentabiliza tu cafetería o panadería</div>
+            </div>
+
+            <div class="ad-space audio-ad">
+                <span class="ad-badge">PUBLICIDAD</span>
+                <img src="https://cdn2.suno.ai/image_756a8e02-c8e5-421e-b27a-0b80ce3f1206.jpeg" class="ad-cover" alt="Bosa nova">
+                <h4>Bosa nova Daddy's</h4>
+                <p>Música de marca generada con IA. Crea tu propia identidad auditiva.</p>
+                <audio controls>
+                    <source src="https://cdn1.suno.ai/756a8e02-c8e5-421e-b27a-0b80ce3f1206.mp3" type="audio/mpeg">
+                </audio>
+                <button class="ad-btn" onclick="window.open('https://suno.com/s/vqGtl5F637EqLGUv', '_blank')">Probar Suno</button>
+            </div>
+        </aside>
+    </div>
+
+    </div>
+    <!-- Reproductor Base Inferior -->
+    <div class="bottom-base-player">
+        <img src="https://cdn2.suno.ai/image_3befa6ae-5b88-49ae-9574-fb4a30521f0d.jpeg" alt="BGM" class="player-logo">
+        <div class="player-content">
+            <div class="player-title">Fondo Instrumental</div>
+            <select id="bg-music" onchange="let aud = document.getElementById('base-audio-el'); if(this.value){aud.src = this.value; aud.play();} " class="player-select">
+                <option value="https://cdn1.suno.ai/3befa6ae-5b88-49ae-9574-fb4a30521f0d.mp3">Café Brisa Moderna</option>
+                <option value="https://cdn1.suno.ai/65f43e7d-c8c6-4b54-86d4-c15f3dad7efb.mp3">Bossa Nova (Versión 1)</option>
+                <option value="https://cdn1.suno.ai/c3b4e9e6-8dbe-4bcf-a347-ad09b0cc27e4.mp3">Bossa Nova (Versión 2)</option>
+            </select>
+            <audio id="base-audio-el" controls class="compact-audio">
+                <source src="https://cdn1.suno.ai/3befa6ae-5b88-49ae-9574-fb4a30521f0d.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Modal Lead Magnet -->
+    <div id="lead-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-container">
+            <h3>📈 Análisis Avanzado Bloqueado</h3>
+            <p>Ingresa tu correo electrónico para desbloquear los gráficos dinámicos y el reporte completo de la IA.</p>
+            <div class="input-group">
+                <input type="email" id="user-email" placeholder="tu@email.com" required>
+            </div>
+            <button class="ad-btn" onclick="submitLead()">Obtener Análisis Completo ➤</button>
+            <p class="modal-footer">Tus datos están seguros. Recibirás tu reporte por esta vía.</p>
+        </div>
+    </div>
+</body>
+</html>
